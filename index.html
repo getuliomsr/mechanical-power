@@ -10,6 +10,7 @@
             --surface: #ffffff;
             --bg: #f3f4f6;
             --text: #1f2937;
+            --text-muted: #6b7280;
             --border: #e5e7eb;
             --success: #10b981;
             --warning: #f59e0b;
@@ -22,49 +23,63 @@
                 --bg: #111827;
                 --surface: #1f2937;
                 --text: #f3f4f6;
+                --text-muted: #9ca3af;
                 --border: #374151;
                 --input-bg: #111827;
             }
         }
         
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, system-ui, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding: 10px; display: flex; flex-direction: column; align-items: center; }
+        body { background-color: var(--bg); color: var(--text); padding: 12px; display: flex; flex-direction: column; align-items: center; }
         
-        .nav-tabs { display: flex; width: 100%; max-width: 500px; margin-bottom: 15px; background: var(--surface); border-radius: 10px; padding: 5px; border: 1px solid var(--border); }
+        .nav-tabs { display: flex; width: 100%; max-width: 520px; margin-bottom: 15px; background: var(--surface); border-radius: 10px; padding: 5px; border: 1px solid var(--border); }
         .tab-btn { flex: 1; padding: 10px; border: none; background: none; color: var(--text); cursor: pointer; font-weight: bold; border-radius: 8px; font-size: 0.9rem; transition: 0.2s; }
         .tab-btn.active { background: var(--primary); color: white; }
 
-        .container { background: var(--surface); max-width: 500px; width: 100%; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .container { background: var(--surface); max-width: 520px; width: 100%; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         
         h1 { font-size: 1.3rem; text-align: center; color: var(--primary); margin-bottom: 20px; }
         .form-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
         .form-group { margin-bottom: 12px; flex: 1; }
         label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.8rem; opacity: 0.9; }
-        select, input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: var(--input-bg); color: var(--text); }
+        select, input { width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: var(--input-bg); color: var(--text); }
         
-        .pbw-box { height: 46px; background: rgba(37, 99, 235, 0.1); border: 1px dashed var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); font-size: 0.9rem; }
+        .pbw-box { height: 44px; background: rgba(37, 99, 235, 0.1); border: 1px dashed var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); font-size: 0.9rem; }
 
-        .toggle-row { background: rgba(0,0,0,0.05); padding: 10px; border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 15px; font-size: 0.9rem; }
+        .toggle-row { background: rgba(128,128,128,0.08); padding: 10px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 15px; font-size: 0.9rem; user-select: none; }
+        .toggle-row label { margin-bottom: 0; cursor: pointer; }
 
-        button.main-calc { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
-        button.btn-copy { width: 100%; background: #6b7280; color: white; border: none; padding: 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        button.main-calc { width: 100%; background: var(--primary); color: white; border: none; padding: 13px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        button.btn-copy { width: 100%; background: #4b5563; color: white; border: none; padding: 11px; font-size: 0.85rem; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 12px; transition: background 0.2s; }
+        button.btn-copy:hover { background: #374151; }
 
         #result-card { margin-top: 15px; padding: 15px; border-radius: 10px; display: none; border: 1px solid var(--border); }
         #power-value { font-size: 2.2rem; font-weight: 800; margin: 5px 0; text-align: center; transition: color 0.3s; }
-        .sub-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-        .metric-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 6px; }
+        .sub-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+        .metric-box { text-align: center; background: rgba(128,128,128,0.07); padding: 9px; border-radius: 6px; }
+        .metric-label { font-size: 0.65rem; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
         
-        details { background: rgba(0,0,0,0.03); border-radius: 6px; padding: 10px; margin-top: 10px; font-size: 0.8rem; }
-        .formula-display { font-family: monospace; background: rgba(0,0,0,0.1); padding: 8px; margin-top: 5px; border-radius: 4px; display: block; overflow-x: auto; color: var(--primary); }
+        details { background: rgba(128,128,128,0.07); border-radius: 6px; padding: 10px; margin-top: 12px; font-size: 0.8rem; }
+        .formula-display { font-family: monospace; background: rgba(0,0,0,0.12); padding: 8px; margin-top: 6px; border-radius: 4px; display: block; overflow-x: auto; color: var(--primary); }
 
-        .concept-card { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-        .concept-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 8px; }
+        /* Estilos da Aba Conceitos */
+        .concept-card { margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+        .concept-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .concept-card h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 8px; }
+        .concept-card p { font-size: 0.88rem; line-height: 1.5; margin-bottom: 8px; }
+        .concept-list { padding-left: 18px; font-size: 0.85rem; line-height: 1.5; margin-top: 6px; }
+        .concept-list li { margin-bottom: 6px; }
+        
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; background: rgba(37, 99, 235, 0.15); color: var(--primary); }
+
         .si-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
-        .si-item { text-align: center; font-size: 0.7rem; background: rgba(0,0,0,0.02); padding: 5px; border-radius: 6px; border: 1px solid var(--border); }
+        .si-item { text-align: center; font-size: 0.72rem; background: rgba(128,128,128,0.05); padding: 6px; border-radius: 6px; border: 1px solid var(--border); }
         .si-item svg { width: 100%; height: 60px; margin-bottom: 5px; }
 
+        .pv-diagram { background: rgba(128,128,128,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 10px 0; text-align: center; }
+        .pv-diagram svg { width: 100%; max-width: 340px; height: auto; }
+
         .hidden { display: none; }
-        .reference { margin-top: 25px; font-size: 0.65rem; opacity: 0.6; border-top: 1px solid var(--border); padding-top: 10px; text-align: center; max-width: 500px; }
     </style>
 </head>
 <body>
@@ -80,11 +95,11 @@
     <div class="form-row">
         <div class="form-group" style="flex: 0.7;">
             <label>Sexo</label>
-            <select id="gender" onchange="updatePBW()"><option value="m">Masc</option><option value="f">Fem</option></select>
+            <select id="gender" onchange="updatePBW(); autoCalculate();"><option value="m">Masc</option><option value="f">Fem</option></select>
         </div>
         <div class="form-group">
             <label>Altura (cm)</label>
-            <input type="number" id="height" placeholder="175" oninput="updatePBW()">
+            <input type="number" id="height" placeholder="175" oninput="updatePBW(); autoCalculate();">
         </div>
         <div class="form-group">
             <label>Peso (PBW)</label>
@@ -93,56 +108,157 @@
     </div>
 
     <div class="form-row">
-        <div class="form-group"><label>Modo</label><select id="mode" onchange="updateFormulaOptions()"><option value="vcv">VCV</option><option value="pcv">PCV</option></select></div>
-        <div class="form-group"><label>Fórmula</label><select id="formula" onchange="updateUIFields()"></select></div>
+        <div class="form-group">
+            <label>Modo</label>
+            <select id="mode" onchange="updateFormulaOptions(); autoCalculate();">
+                <option value="vcv">VCV</option>
+                <option value="pcv">PCV</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Fórmula</label>
+            <select id="formula" onchange="updateUIFields(); autoCalculate();"></select>
+        </div>
     </div>
 
-    <div class="form-group" id="group-tv"><label>Volume Corrente (mL)</label><input type="number" id="tv" placeholder="450"></div>
+    <div class="form-group" id="group-tv">
+        <label>Volume Corrente (mL)</label>
+        <input type="number" id="tv" placeholder="450" oninput="autoCalculate()">
+    </div>
+
     <div class="form-row">
-        <div class="form-group"><label>FR (irpm)</label><input type="number" id="rr" placeholder="12"></div>
-        <div class="form-group"><label>PEEP (cmH2O)</label><input type="number" id="peep" placeholder="5"></div>
+        <div class="form-group">
+            <label>FR (irpm)</label>
+            <input type="number" id="rr" placeholder="12" oninput="autoCalculate()">
+        </div>
+        <div class="form-group">
+            <label>PEEP (cmH2O)</label>
+            <input type="number" id="peep" placeholder="5" oninput="autoCalculate()">
+        </div>
     </div>
+
     <div class="form-row">
-        <div class="form-group hidden" id="group-peak"><label>P. Pico</label><input type="number" id="peak"></div>
-        <div class="form-group hidden" id="group-plat"><label>P. Platô</label><input type="number" id="plat"></div>
-        <div class="form-group hidden" id="group-pinsp"><label>Pinsp (∆P)</label><input type="number" id="pinsp"></div>
+        <div class="form-group hidden" id="group-peak">
+            <label>P. Pico (cmH2O)</label>
+            <input type="number" id="peak" placeholder="20" oninput="autoCalculate()">
+        </div>
+        <div class="form-group hidden" id="group-plat">
+            <label>P. Platô (cmH2O)</label>
+            <input type="number" id="plat" placeholder="15" oninput="autoCalculate()">
+        </div>
+        <div class="form-group hidden" id="group-pinsp">
+            <label>Pinsp / ∆P (cmH2O)</label>
+            <input type="number" id="pinsp" placeholder="12" oninput="autoCalculate()">
+        </div>
     </div>
-    <div class="form-group hidden" id="group-flow"><label>Fluxo (L/min)</label><input type="number" id="flow" value="60"></div>
 
-    <div class="toggle-row" onclick="document.getElementById('pneumo').click()">
-        <input type="checkbox" id="pneumo" style="width: auto;">
-        <label>Pneumoperitônio Ativo</label>
+    <div class="form-group hidden" id="group-flow">
+        <label>Fluxo (L/min)</label>
+        <input type="number" id="flow" value="60" oninput="autoCalculate()">
     </div>
 
-    <button class="main-calc" onclick="calculate()">Calcular</button>
+    <div class="toggle-row" onclick="togglePneumo()">
+        <input type="checkbox" id="pneumo" style="width: auto;" onclick="event.stopPropagation(); autoCalculate();">
+        <label>Pneumoperitônio / Trendelenburg Ativo</label>
+    </div>
+
+    <button class="main-calc" onclick="calculate(true)">Calcular</button>
 
     <div id="result-card">
         <div id="power-value">0.0 J/min</div>
         <div class="sub-metrics">
-            <div class="metric-box"><div style="font-size:0.6rem">DRIVING PRESSURE</div><div id="res-dp" style="font-weight:bold">-</div></div>
-            <div class="metric-box"><div style="font-size:0.6rem">COMPLACÊNCIA</div><div id="res-comp" style="font-weight:bold">-</div></div>
-            <div class="metric-box"><div style="font-size:0.6rem">ML/KG PBW</div><div id="res-mlkg" style="font-weight:bold">-</div></div>
-            <div class="metric-box"><div style="font-size:0.6rem">VOL. MINUTO</div><div id="res-ve" style="font-weight:bold">-</div></div>
+            <div class="metric-box">
+                <div class="metric-label" id="lbl-dp">DRIVING PRESSURE</div>
+                <div id="res-dp" style="font-weight:bold">-</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">COMPLACÊNCIA (Cst)</div>
+                <div id="res-comp" style="font-weight:bold">-</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">VT / KG PBW</div>
+                <div id="res-mlkg" style="font-weight:bold">-</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">VOL. MINUTO</div>
+                <div id="res-ve" style="font-weight:bold">-</div>
+            </div>
         </div>
 
-        <div id="tips" style="font-size: 0.85rem; margin-top: 15px; border-left: 3px solid var(--primary); padding-left: 10px; line-height: 1.4;"></div>
+        <div id="tips" style="font-size: 0.85rem; margin-top: 15px; border-left: 3px solid var(--primary); padding-left: 10px; line-height: 1.45;"></div>
 
         <details>
-            <summary style="cursor:pointer; font-weight:bold; margin-top:10px;">Ver Fórmula de Cálculo</summary>
+            <summary style="cursor:pointer; font-weight:bold;">Ver Fórmula e Componentes</summary>
             <div class="formula-display" id="formula-text"></div>
-            <p style="font-size: 0.7rem; margin-top:5px; opacity: 0.7;">Fator 0.098 converte L·cmH2O em Joules.</p>
+            <div id="mp-breakdown" style="margin-top: 8px; font-size: 0.78rem; line-height: 1.4;"></div>
+            <p style="font-size: 0.7rem; margin-top:6px; opacity: 0.7;">Fator 0.098 converte L·cmH2O em Joules.</p>
         </details>
 
-        <button class="btn-copy" onclick="copySummary()">Copiar Resumo para Prontuário</button>
+        <button class="btn-copy" id="btn-copy" onclick="copySummary()">Copiar Resumo para Prontuário</button>
     </div>
 </div>
 
 <div id="tab-concepts" class="container hidden">
-    <h1>Conceitos Protetores</h1>
-    
+    <h1>Fisiologia & Conceitos Protetores</h1>
+
+    <div class="concept-card">
+        <h3>Curva Pressão × Volume (P×V) e Pontos de Inflexão</h3>
+        <p>Representa a relação entre a pressão aplicada e o ganho de volume pulmonar durante uma insuflação lenta (quase estática), exibindo histerese entre inspiração e expiração.</p>
+        
+        <div class="pv-diagram">
+            <svg viewBox="0 0 320 180">
+                <!-- Eixos -->
+                <line x1="35" y1="155" x2="300" y2="155" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="35" y1="15" x2="35" y2="155" stroke="currentColor" stroke-width="1.5"/>
+                <text x="260" y="172" fill="currentColor" font-size="10">Pressão</text>
+                <text x="8" y="25" fill="currentColor" font-size="10">Vol</text>
+
+                <!-- Ramo Inspiratório (Sigmóide) -->
+                <path d="M 35 155 Q 85 152 105 130 T 215 45 Q 245 28 290 25" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                <!-- Ramo Expiratório -->
+                <path d="M 290 25 Q 200 30 135 75 T 35 155" stroke="#10b981" stroke-width="2" stroke-dasharray="4" fill="none"/>
+
+                <!-- LIP (Ponto de Inflexão Inferior) -->
+                <circle cx="105" cy="130" r="4.5" fill="#f59e0b"/>
+                <text x="112" y="138" fill="#f59e0b" font-size="10" font-weight="bold">LIP (Abertura)</text>
+
+                <!-- UIP (Ponto de Inflexão Superior) -->
+                <circle cx="215" cy="45" r="4.5" fill="#ef4444"/>
+                <text x="135" y="42" fill="#ef4444" font-size="10" font-weight="bold">UIP (Sobredistensão)</text>
+            </svg>
+        </div>
+
+        <ul class="concept-list">
+            <li><strong>Ponto de Inflexão Inferior (LIP):</strong> Marca a pressão na qual a maioria dos alvéolos colapsados se abre. Manter a PEEP logo acima do LIP evita o <em>atelectrauma</em> (abertura e fechamento cíclico).</li>
+            <li><strong>Zona Segura (Linear):</strong> Trecho de maior complacência pulmonar, onde pequenos incrementos de pressão geram grandes ganhos de volume.</li>
+            <li><strong>Ponto de Inflexão Superior (UIP):</strong> Indica o limite elástico do parênquima. Acima dele, a complacência cai drasticamente e predomina a hiperdistensão alveolar (<em>volutrauma/barotrauma</em>).</li>
+        </ul>
+    </div>
+
+    <div class="concept-card">
+        <h3>Recrutamento Alveolar e Titulação de PEEP</h3>
+        <p>No perioperatório, a anestesia geral reduz a Capacidade Residual Funcional (CRF) em 15–20%, favorecendo atelectasias basais.</p>
+        <ul class="concept-list">
+            <li><strong>Manobra de Recrutamento (MRA):</strong> Elevação transitória da pressão transpulmonar (ex: aumento escalonado de PEEP mantendo ∆P fixa de 15 cmH2O) para reabrir unidades colapsadas.</li>
+            <li><strong>Titulação Decremental da PEEP:</strong> Após recrutar, reduz-se a PEEP a cada 2–3 ciclos buscando o ponto de <strong>menor Driving Pressure</strong> (maior complacência estática), equilibrando recrutamento e hemodinâmica.</li>
+            <li><strong>Cuidado Hemodinâmico:</strong> Pressões intratorácicas elevadas reduzem o retorno venoso e aumentam a pós-carga do VD — sempre avaliar pré-carga antes de recrutar.</li>
+        </ul>
+    </div>
+
+    <div class="concept-card">
+        <h3>Trabalho Respiratório (WOB) e Mechanical Power</h3>
+        <p>O <strong>Trabalho Respiratório (Work of Breathing - WOB)</strong> é a energia necessária em um único ciclo respiratório para vencer duas forças: a <em>carga elástica</em> (parênquima + parede torácica) e a <em>carga resistiva</em> (vias aéreas + tubo orotraqueal), expressa em Joules/Litro.</p>
+        <p>O <strong>Mechanical Power (MP)</strong> multiplica o trabalho de cada ciclo pela Frequência Respiratória (energia por minuto), unificando variáveis estáticas e dinâmicas:</p>
+        <ul class="concept-list">
+            <li><span class="badge">Alvo Clínico</span> Manter <strong>&lt; 12 J/min</strong> no perioperatório (valores &gt; 17 J/min associam-se a maior risco de lesão pulmonar induzida pela ventilação - VILI).</li>
+            <li><strong>Driving Pressure (∆P = Pplat - PEEP):</strong> Reflete o <em>strain</em> dinâmico cíclico aplicado ao pulmão funcional ("baby lung"). Meta: <strong>≤ 14 cmH2O</strong>.</li>
+            <li><strong>Complacência Estática (Cst = Vt / ∆P):</strong> Avalia a distensibilidade do sistema respiratório sem interferência do fluxo. Meta: <strong>&gt; 50 mL/cmH2O</strong>.</li>
+        </ul>
+    </div>
+
     <div class="concept-card">
         <h3>Stress Index (SI)</h3>
-        <p>Formato da curva pressão-tempo em VCV com fluxo constante.</p>
+        <p>Analisa o formato da curva pressão-tempo durante o modo VCV com fluxo inspiratório constante (onda quadrada):</p>
         
         <div class="si-grid">
             <div class="si-item" style="border-top: 3px solid #f59e0b">
@@ -151,7 +267,7 @@
                     <line x1="10" y1="55" x2="95" y2="55" stroke="currentColor" stroke-width="1" />
                     <line x1="5" y1="5" x2="5" y2="55" stroke="currentColor" stroke-width="1" />
                 </svg>
-                <strong>SI < 1</strong><br>Convexa<br><span style="color:#f59e0b">Recrutamento</span>
+                <strong>SI &lt; 1</strong><br>Concavidade p/ baixo<br><span style="color:#f59e0b">Recrutamento</span>
             </div>
             <div class="si-item" style="border-top: 3px solid #10b981">
                 <svg viewBox="0 0 100 60">
@@ -159,7 +275,7 @@
                     <line x1="10" y1="55" x2="95" y2="55" stroke="currentColor" stroke-width="1" />
                     <line x1="5" y1="5" x2="5" y2="55" stroke="currentColor" stroke-width="1" />
                 </svg>
-                <strong>SI = 1</strong><br>Linear<br><span style="color:#10b981">Ideal</span>
+                <strong>SI = 1</strong><br>Reta Linear<br><span style="color:#10b981">Complacência estável</span>
             </div>
             <div class="si-item" style="border-top: 3px solid #ef4444">
                 <svg viewBox="0 0 100 60">
@@ -167,29 +283,14 @@
                     <line x1="10" y1="55" x2="95" y2="55" stroke="currentColor" stroke-width="1" />
                     <line x1="5" y1="5" x2="5" y2="55" stroke="currentColor" stroke-width="1" />
                 </svg>
-                <strong>SI > 1</strong><br>Côncava<br><span style="color:#ef4444">Sobredistensão</span>
+                <strong>SI &gt; 1</strong><br>Concavidade p/ cima<br><span style="color:#ef4444">Sobredistensão</span>
             </div>
         </div>
     </div>
-
-    <div class="concept-card">
-        <h3>Complacência Estática (C<sub>st</sub>)</h3>
-        <p>Elasticidade do pulmão (Vt / Driving Pressure).</p>
-        <p><em>Alvo: > 50 mL/cmH2O.</em></p>
-    </div>
-
-    <div class="concept-card" style="border:none">
-        <h3>Driving Pressure (∆P)</h3>
-        <p>Principal preditor de mortalidade. Meta: ≤ 14 cmH2O.</p>
-    </div>
-</div>
-
-<div class="reference">
-    Giosa (2019) | Gattinoni (2016) | Becher (2019) | Grasso (2005)
 </div>
 
 <script>
-    let globalMP = 0, globalDP = 0, globalVtKg = 0;
+    let globalMP = 0, globalDP = 0, globalVtKg = 0, globalComp = "-";
 
     function showTab(tab) {
         document.getElementById('tab-calc').classList.toggle('hidden', tab !== 'calc');
@@ -198,10 +299,23 @@
         document.getElementById('btn-concepts').classList.toggle('active', tab === 'concepts');
     }
 
+    function togglePneumo() {
+        const cb = document.getElementById('pneumo');
+        cb.checked = !cb.checked;
+        autoCalculate();
+    }
+
     function updatePBW() {
         const h = parseFloat(document.getElementById('height').value);
         const g = document.getElementById('gender').value;
-        if (!h || h < 100) { document.getElementById('pbw-display').innerText = "-- kg"; return 0; }
+        
+        localStorage.setItem('mp_gender', g);
+        if (h) localStorage.setItem('mp_height', h);
+
+        if (!h || h < 100) {
+            document.getElementById('pbw-display').innerText = "-- kg";
+            return 0;
+        }
         let pbw = g === 'm' ? 50 + 0.91 * (h - 152.4) : 45.5 + 0.91 * (h - 152.4);
         document.getElementById('pbw-display').innerText = pbw.toFixed(1) + " kg";
         return pbw;
@@ -210,8 +324,9 @@
     function updateFormulaOptions() {
         const mode = document.getElementById('mode').value;
         const fs = document.getElementById('formula');
+        // Gattinoni definida como primeira opção (padrão inicial) em VCV
         fs.innerHTML = mode === 'vcv' ? 
-            '<option value="giosa">Giosa (Surrogate)</option><option value="gattinoni">Gattinoni (Original)</option>' : 
+            '<option value="gattinoni">Gattinoni (Original)</option><option value="giosa">Giosa (Surrogate)</option>' : 
             '<option value="becher">Becher (PCV)</option>';
         updateUIFields();
     }
@@ -221,12 +336,17 @@
         const hide = (id) => document.getElementById(id).classList.add('hidden');
         const show = (id) => document.getElementById(id).classList.remove('hidden');
         ['group-peak', 'group-plat', 'group-flow', 'group-pinsp'].forEach(hide);
-        if (f === 'giosa') { show('group-peak'); show('group-flow'); }
+        
         if (f === 'gattinoni') { show('group-peak'); show('group-plat'); }
+        if (f === 'giosa') { show('group-peak'); show('group-flow'); }
         if (f === 'becher') { show('group-pinsp'); }
     }
 
-    function calculate() {
+    function autoCalculate() {
+        calculate(false);
+    }
+
+    function calculate(manualClick = false) {
         const f = document.getElementById('formula').value;
         const tv_ml = parseFloat(document.getElementById('tv').value) || 0;
         const rr = parseFloat(document.getElementById('rr').value) || 0;
@@ -238,31 +358,64 @@
         const pbw = updatePBW();
         const tv = tv_ml / 1000;
         let fText = "";
+        let breakdownText = "";
 
-        if (f === 'giosa') { 
-            globalMP = ((tv * rr) * (peak + peep + (flow/6))) / 20; 
-            globalDP = peak - peep;
-            fText = "MP = [ (VolMin) * (Pico + PEEP + Fluxo/6) ] / 20";
-        } else if (f === 'gattinoni') { 
-            globalMP = 0.098 * rr * tv * (peak - ((plat - peep) / 2)); 
+        if (f === 'gattinoni') {
+            if (plat > 0 && peak > 0 && peak < plat) {
+                if (manualClick) alert("A Pressão de Pico deve ser maior ou igual à Pressão de Platô.");
+                return;
+            }
             globalDP = plat - peep;
-            fText = "MP = 0.098 * FR * Vt * [ Pico - (∆P / 2) ]";
-        } else if (f === 'becher') { 
-            globalMP = 0.098 * rr * tv * (peep + pinsp); 
+            globalMP = 0.098 * rr * tv * (peak - (globalDP / 2));
+            fText = "MP = 0.098 × FR × Vt × [ Ppico - (∆P / 2) ]";
+
+            // Partição dos componentes do MP
+            if (globalMP > 0 && globalDP >= 0) {
+                const mpStatic = 0.098 * rr * tv * peep;
+                const mpElastic = 0.098 * rr * tv * (globalDP / 2);
+                const mpResistive = 0.098 * rr * tv * (peak - plat);
+                breakdownText = `<strong>Partição de Energia:</strong><br>• Elástico Estático (PEEP): ${mpStatic.toFixed(1)} J/min<br>• Elástico Dinâmico (∆P): ${mpElastic.toFixed(1)} J/min<br>• Resistivo (Fluxo/Vias Aéreas): ${mpResistive.toFixed(1)} J/min`;
+            }
+        } else if (f === 'giosa') {
+            globalMP = ((tv * rr) * (peak + peep + (flow / 6))) / 20;
+            globalDP = peak - peep; // Gradiente Pico - PEEP (não é DP estática)
+            fText = "MP = [ VolMin × (Ppico + PEEP + Fluxo/6) ] / 20";
+            breakdownText = "Fórmula estimada sem pausa inspiratória (utiliza fluxo constante para aproximar o componente resistivo).";
+        } else if (f === 'becher') {
+            globalMP = 0.098 * rr * tv * (peep + pinsp);
             globalDP = pinsp;
-            fText = "MP = 0.098 * FR * Vt * (PEEP + Pinsp)";
+            fText = "MP = 0.098 × FR × Vt × (PEEP + Pinsp)";
+            const mpStatic = 0.098 * rr * tv * peep;
+            const mpElastic = 0.098 * rr * tv * pinsp;
+            breakdownText = `<strong>Partição de Energia (PCV):</strong><br>• Componente PEEP: ${mpStatic.toFixed(1)} J/min<br>• Componente Pinsp: ${mpElastic.toFixed(1)} J/min`;
         }
 
-        if (globalMP <= 0 || isNaN(globalMP)) return alert("Dados insuficientes para o cálculo.");
+        if (globalMP <= 0 || isNaN(globalMP) || globalDP < 0) {
+            if (manualClick) alert("Verifique se todos os parâmetros necessários foram preenchidos corretamente.");
+            return;
+        }
 
         globalVtKg = pbw > 0 ? (tv_ml / pbw) : 0;
         document.getElementById('result-card').style.display = 'block';
         document.getElementById('power-value').innerText = globalMP.toFixed(1) + " J/min";
-        document.getElementById('res-dp').innerText = globalDP.toFixed(0) + " cmH2O";
-        document.getElementById('res-comp').innerText = globalDP > 0 ? (tv_ml / globalDP).toFixed(0) + " mL/cmH2O" : "-";
-        document.getElementById('res-mlkg').innerText = globalVtKg > 0 ? globalVtKg.toFixed(1) : "-";
+
+        // Ajuste de rótulos conforme presença de Pplat/Pinsp
+        if (f === 'giosa') {
+            document.getElementById('lbl-dp').innerText = "GRADIENTE (PICO - PEEP)";
+            document.getElementById('res-dp').innerText = globalDP.toFixed(0) + " cmH2O";
+            globalComp = "N/A (sem Pplat)";
+            document.getElementById('res-comp').innerText = globalComp;
+        } else {
+            document.getElementById('lbl-dp').innerText = "DRIVING PRESSURE";
+            document.getElementById('res-dp').innerText = globalDP.toFixed(0) + " cmH2O";
+            globalComp = globalDP > 0 ? (tv_ml / globalDP).toFixed(0) + " mL/cmH2O" : "-";
+            document.getElementById('res-comp').innerText = globalComp;
+        }
+
+        document.getElementById('res-mlkg').innerText = globalVtKg > 0 ? globalVtKg.toFixed(1) + " mL/kg" : "-";
         document.getElementById('res-ve').innerText = (tv * rr).toFixed(1) + " L/min";
         document.getElementById('formula-text').innerText = fText;
+        document.getElementById('mp-breakdown').innerHTML = breakdownText;
 
         // Cores do Resultado
         let color = "var(--success)";
@@ -270,32 +423,68 @@
         if (globalMP >= 17) color = "var(--danger)";
         document.getElementById('power-value').style.color = color;
 
-        // Dicas Inteligentes
+        // Dicas Clínicas
         let tips = [];
-        if (document.getElementById('pneumo').checked) tips.push("⚡ <strong>Pneumoperitônio:</strong> O aumento do MP é esperado. Se DP > 14, otimize PEEP.");
+        if (document.getElementById('pneumo').checked) {
+            tips.push("⚡ <strong>Pneumoperitônio / Trendelenburg:</strong> Elevação da elastância da parede torácica aumenta Pplat e MP. Se ∆P &gt; 14 cmH2O, considere titular a PEEP para contrabalançar a pressão intra-abdominal.");
+        }
         
+        if (f !== 'giosa' && globalDP > 14) {
+            tips.push("🎯 <strong>Driving Pressure Elevada (&gt; 14 cmH2O):</strong> Principal fator associado a VILI. Avalie reduzir Vt (alvo 6–7 mL/kg PBW) ou titular PEEP.");
+        }
+
+        if (globalVtKg > 8) {
+            tips.push("⚠️ <strong>Volume Corrente Alto (&gt; 8 mL/kg PBW):</strong> Risco de volutrauma. Considere reduzir Vt e compensar na FR se necessário.");
+        }
+
         if (globalMP >= 12) {
             const rrWeight = rr / 15;
             const dpWeight = globalDP / 12;
-            if (rr >= 20 && rrWeight > dpWeight) tips.push("🎯 <strong>Ajuste FR:</strong> A frequência é o maior driver de risco. Considere reduzir se o CO2 permitir.");
-            else if (globalDP > 14) tips.push("🎯 <strong>Ajuste Pressão:</strong> Driving Pressure elevada. Reduza o Volume Corrente.");
-            else if (globalVtKg > 7) tips.push("🎯 <strong>Ajuste Volume:</strong> Paciente recebendo > 7 mL/kg PBW.");
-        } else {
-            tips.push("✅ Valores dentro da zona de segurança.");
+            if (rr >= 20 && rrWeight > dpWeight) {
+                tips.push("⏱️ <strong>Frequência Respiratória Elevada:</strong> A FR é o principal multiplicador do Mechanical Power neste cenário. Considere reduzir se a PaCO2/EtCO2 permitir.");
+            }
         }
+
+        if (tips.length === 0) {
+            tips.push("✅ Parâmetros dentro da faixa protetora perioperatória.");
+        }
+
         document.getElementById('tips').innerHTML = tips.join('<br><br>');
     }
 
     function copySummary() {
-        const text = `Mechanical Power: ${globalMP.toFixed(1)} J/min | DP: ${globalDP.toFixed(0)} | Vt: ${globalVtKg.toFixed(1)} mL/kg PBW.`;
+        const mode = document.getElementById('mode').value.toUpperCase();
+        const tv_ml = document.getElementById('tv').value;
+        const rr = document.getElementById('rr').value;
+        const peep = document.getElementById('peep').value;
+        const f = document.getElementById('formula').value;
+        
+        const dpLabel = f === 'giosa' ? `Gradiente Pico-PEEP: ${globalDP.toFixed(0)} cmH2O` : `∆P: ${globalDP.toFixed(0)} cmH2O | Cst: ${globalComp}`;
+        const vtLabel = globalVtKg > 0 ? ` (${globalVtKg.toFixed(1)} mL/kg PBW)` : "";
+        
+        const text = `VM (${mode}): Vt ${tv_ml} mL${vtLabel} | FR ${rr} irpm | PEEP ${peep} cmH2O | ${dpLabel} | Mechanical Power: ${globalMP.toFixed(1)} J/min.`;
+        
+        const btn = document.getElementById('btn-copy');
         if (navigator.share) {
-            navigator.share({ title: 'Resumo Ventilatório', text: text }).catch(console.error);
+            navigator.share({ title: 'Resumo Ventilatório', text: text }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(text).then(() => alert("Copiado!"));
+            navigator.clipboard.writeText(text).then(() => {
+                const original = btn.innerText;
+                btn.innerText = "✓ Copiado para a área de transferência!";
+                setTimeout(() => btn.innerText = original, 2000);
+            });
         }
     }
 
-    updateFormulaOptions();
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedGender = localStorage.getItem('mp_gender');
+        const savedHeight = localStorage.getItem('mp_height');
+        if (savedGender) document.getElementById('gender').value = savedGender;
+        if (savedHeight) document.getElementById('height').value = savedHeight;
+        updatePBW();
+        updateFormulaOptions();
+    });
 </script>
 </body>
 </html>
